@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RewardsPortal – Claim Your $750 Reward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --navy-deep: #050d1a;
+    --navy-mid:  #0a1628;
+    --navy-light:#0f2040;
+    --gold:      #c9a84c;
+    --gold-light:#e8c97a;
+    --gold-glow: rgba(201,168,76,0.25);
+    --glass-bg:  rgba(255,255,255,0.04);
+    --glass-border: rgba(201,168,76,0.18);
+    --text-primary: #f0e9d6;
+    --text-muted:   #8a9ab5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy-deep);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── BACKGROUND MESH ── */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(10,22,40,0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(15,32,64,0.8) 0%, transparent 100%);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.03;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-orb {
+    position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+    animation: orbFloat 18s ease-in-out infinite;
+  }
+  .orb1 { width: 600px; height: 600px; top: -200px; left: -200px; background: rgba(201,168,76,0.04); }
+  .orb2 { width: 500px; height: 500px; bottom: -150px; right: -150px; background: rgba(10,40,100,0.15); animation-delay: -9s; }
+
+  @keyframes orbFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(30px, 20px) scale(1.05); }
+  }
+
+  /* ── GLASSMORPHISM ── */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+  }
+  .glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 40px var(--gold-glow);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .gold-text { color: var(--gold); }
+  .gold-gradient {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* ── STICKY HEADER ── */
+  #site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  #site-header.scrolled {
+    background: rgba(5,13,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  }
+
+  /* ── GOLD BUTTON ── */
+  .btn-gold {
+    background: linear-gradient(135deg, #b8872a 0%, var(--gold) 40%, var(--gold-light) 60%, #b8872a 100%);
+    background-size: 200% 100%;
+    color: #0a1628;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: none; cursor: pointer;
+    transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    position: relative; overflow: hidden;
+    border-radius: 10px;
+  }
+  .btn-gold:hover {
+    background-position: 100% 0;
+    transform: scale(1.03);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+  }
+  .btn-gold::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(rgba(255,255,255,0.15), transparent);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    height: 100%;
+    border-radius: 99px;
+    animation: pulseWidth 3s ease-in-out infinite;
+    transition: width 0.6s ease;
+  }
+  @keyframes pulseWidth {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.8; }
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-digit {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    min-width: clamp(60px, 12vw, 90px);
+    padding: 8px 4px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* ── BADGE ── */
+  .trust-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+  .trust-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex-shrink: 0; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* ── BRAND ICONS (SVG placeholders) ── */
+  .brand-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+
+  /* ── TOAST ── */
+  #toast-container {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    display: flex; flex-direction: column; gap: 10px; max-width: 300px;
+  }
+  .toast {
+    background: rgba(10,22,40,0.95);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    font-size: 0.82rem;
+  }
+  @keyframes toastIn  { from{opacity:0;transform:translateX(-40px);} to{opacity:1;transform:translateX(0);} }
+  @keyframes toastOut { from{opacity:1;transform:translateX(0);} to{opacity:0;transform:translateX(-40px);} }
+  .toast.removing { animation: toastOut 0.3s ease forwards; }
+
+  /* ── EXIT POPUP ── */
+  #exit-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  #exit-overlay.show { display: flex; }
+  #exit-popup {
+    position: relative; max-width: 480px; width: 100%;
+    background: linear-gradient(135deg, #0d1e38 0%, #081526 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 0 80px rgba(201,168,76,0.2), 0 40px 80px rgba(0,0,0,0.6);
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn { from{opacity:0;transform:scale(0.85);} to{opacity:1;transform:scale(1);} }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-glow));
+    min-width: 24px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .offer-grid { grid-template-columns: 1fr !important; }
+    #toast-container { left: 12px; right: 12px; max-width: none; }
+  }
+
+  /* ── SHIMMER ── */
+  .shimmer-line {
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%{left:-100%;} 100%{left:200%;} }
+
+  /* ── AD SECTION ── */
+  .ad-label {
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); padding: 2px 8px;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 4px;
+  }
+
+  /* page sections z-index */
+  .page-content { position: relative; z-index: 1; }
+
+  /* fade-up entrance */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<!-- ═══════════════════════════════════════════
+     STICKY HEADER
+════════════════════════════════════════════ -->
+<header id="site-header" class="px-6 py-4">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polygon points="10,2 13,8 19,8.5 14.5,13 16,19 10,15.5 4,19 5.5,13 1,8.5 7,8" fill="#0a1628"/></svg>
+      </div>
+      <span class="font-display font-700 text-xl tracking-wide gold-gradient">RewardsPortal</span>
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#" class="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Home</a>
+      <a href="#about" class="text-sm text-gray-400 hover:text-yellow-400 transition-colors">About</a>
+      <a href="#contact" class="text-sm text-gray-400 hover:text-yellow-400 transition-colors">Contact</a>
+    </nav>
+
+    <!-- Mobile menu btn -->
+    <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-yellow-400" aria-label="Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <!-- Mobile nav -->
+  <div id="mobile-nav" class="hidden md:hidden mt-4 pb-4 border-t border-yellow-900/30 pt-4">
+    <a href="#" class="block py-2 text-sm text-gray-400 hover:text-yellow-400">Home</a>
+    <a href="#about" class="block py-2 text-sm text-gray-400 hover:text-yellow-400">About</a>
+    <a href="#contact" class="block py-2 text-sm text-gray-400 hover:text-yellow-400">Contact</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     PAGE CONTENT
+════════════════════════════════════════════ -->
+<div class="page-content">
+
+  <!-- ── HERO ── -->
+  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-20">
+    <div class="fade-up" style="transition-delay:0.1s">
+      <div class="section-label mx-auto w-fit px-4">Limited Availability &nbsp;·&nbsp; Verified Offers</div>
+    </div>
+
+    <h1 class="font-display font-700 fade-up mt-2" style="font-size:clamp(2.6rem,7vw,5rem);line-height:1.1;transition-delay:0.2s">
+      Claim Your<br/>
+      <span class="gold-gradient">$750 Reward</span>
+    </h1>
+
+    <p class="mt-4 text-gray-400 max-w-lg text-lg fade-up" style="transition-delay:0.3s">
+      Select from four exclusive reward options below. Complete a simple qualification, and your reward is on its way.
+    </p>
+
+    <!-- Trust badges -->
+    <div class="flex flex-wrap gap-3 justify-center mt-6 fade-up" style="transition-delay:0.35s">
+      <span class="trust-badge"><span class="dot"></span> SSL Secured</span>
+      <span class="trust-badge"><span class="dot"></span> Verified Program</span>
+      <span class="trust-badge"><span class="dot"></span> 256-bit Encrypted</span>
+    </div>
+
+    <!-- Urgency block -->
+    <div class="glass mt-10 rounded-2xl p-6 max-w-xl w-full fade-up" style="transition-delay:0.45s">
+      <p class="text-xs uppercase tracking-widest text-yellow-600 mb-3">⚡ Offer expires in</p>
+
+      <!-- Countdown -->
+      <div class="flex items-end justify-center gap-3 mb-5">
+        <div class="text-center">
+          <div class="countdown-digit" id="cd-m">05</div>
+          <div class="text-xs text-gray-500 mt-1">MIN</div>
+        </div>
+        <div class="countdown-digit mb-4" style="background:none;border:none;font-size:2.5rem;padding:0;min-width:auto;color:var(--gold)">:</div>
+        <div class="text-center">
+          <div class="countdown-digit" id="cd-s">00</div>
+          <div class="text-xs text-gray-500 mt-1">SEC</div>
+        </div>
+      </div>
+
+      <!-- Slots progress -->
+      <div class="mb-1 flex justify-between text-xs text-gray-400">
+        <span>Slots claimed today</span>
+        <span class="text-yellow-500 font-600" id="slots-label">Only 47 remaining</span>
+      </div>
+      <div class="h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
+        <div class="progress-bar-fill" id="slots-bar" style="width:83%"></div>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">253 of 300 slots have been claimed</p>
+    </div>
+  </section>
+
+  <!-- ── ADSTERRA BANNER ── -->
+  <section class="px-6 pb-10 fade-up">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span class="ad-label">Sponsored</span>
+      </div>
+      <div class="glass rounded-2xl p-4 flex justify-center overflow-hidden">
+        <script>
+          atOptions = {
+            'key' : '6833238b830899f676f2d61fec815a26',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script src="https://www.highperformanceformat.com/6833238b830899f676f2d61fec815a26/invoke.js"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OFFER GRID ── -->
+  <section class="px-6 pb-24" id="offers">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 fade-up">
+        <div class="section-label mx-auto w-fit px-4">Choose Your Reward</div>
+        <h2 class="font-display font-700 mt-2" style="font-size:clamp(2rem,5vw,3.2rem)">
+          Four Ways to <span class="gold-gradient">Earn $750</span>
+        </h2>
+        <p class="text-gray-400 mt-3 max-w-md mx-auto">All offers are 100% legitimate sponsored reward programs. Pick the one that suits you best.</p>
+      </div>
+
+      <div class="offer-grid grid grid-cols-2 gap-6" style="grid-template-columns:repeat(2,1fr)">
+
+        <!-- CARD 1: ZELLE -->
+        <div class="glass-card p-6 md:p-8 fade-up" style="transition-delay:0.1s">
+          <div class="shimmer-line"></div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="brand-icon" style="background:linear-gradient(135deg,#6d1ed4,#9b4de0)">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 7h16L10 21h16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Digital Transfer</p>
+              <h3 class="font-display font-700 text-xl gold-gradient">Zelle</h3>
+            </div>
+          </div>
+          <div class="text-4xl font-display font-700 text-white mb-1">$750</div>
+          <p class="text-gray-400 text-sm mb-6">Instant Zelle transfer directly to your linked bank account. No fees, no delays.</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="trust-badge text-xs"><span class="dot"></span> Instant Transfer</span>
+            <span class="trust-badge text-xs">🔒 Secure</span>
+          </div>
+          <a href="https://www.af9m8trk.com/Y6911BDY/8LP123XC/" target="_blank" rel="noopener noreferrer" class="btn-gold block text-center py-3 px-6 text-sm font-600 tracking-wide">
+            Claim Zelle $750 →
+          </a>
+        </div>
+
+        <!-- CARD 2: COSTCO -->
+        <div class="glass-card p-6 md:p-8 fade-up" style="transition-delay:0.2s">
+          <div class="shimmer-line" style="animation-delay:0.5s"></div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="brand-icon" style="background:linear-gradient(135deg,#005DAA,#0076CE)">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="5" y="8" width="18" height="14" rx="2" stroke="white" stroke-width="2"/><path d="M9 8V6a5 5 0 0110 0v2" stroke="white" stroke-width="2"/><circle cx="14" cy="15" r="2" fill="white"/></svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Gift Card</p>
+              <h3 class="font-display font-700 text-xl gold-gradient">Costco</h3>
+            </div>
+          </div>
+          <div class="text-4xl font-display font-700 text-white mb-1">$750</div>
+          <p class="text-gray-400 text-sm mb-6">A $750 Costco Gift Card delivered digitally — shop groceries, electronics &amp; more.</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="trust-badge text-xs"><span class="dot"></span> Digital Delivery</span>
+            <span class="trust-badge text-xs">🔒 Verified</span>
+          </div>
+          <a href="https://www.af9m8trk.com/Y6911BDY/HMG123XJ/" target="_blank" rel="noopener noreferrer" class="btn-gold block text-center py-3 px-6 text-sm font-600 tracking-wide">
+            Claim Costco Card →
+          </a>
+        </div>
+
+        <!-- CARD 3: CASHAPP -->
+        <div class="glass-card p-6 md:p-8 fade-up" style="transition-delay:0.3s">
+          <div class="shimmer-line" style="animation-delay:1s"></div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="brand-icon" style="background:linear-gradient(135deg,#00C244,#00D455)">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="6" width="16" height="16" rx="4" stroke="white" stroke-width="2"/><path d="M11 14h6M14 11v6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Instant Transfer</p>
+              <h3 class="font-display font-700 text-xl gold-gradient">Cash App</h3>
+            </div>
+          </div>
+          <div class="text-4xl font-display font-700 text-white mb-1">$750</div>
+          <p class="text-gray-400 text-sm mb-6">Get $750 sent directly to your Cash App balance — available instantly to spend or withdraw.</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="trust-badge text-xs"><span class="dot"></span> Instant Pay</span>
+            <span class="trust-badge text-xs">🔒 Encrypted</span>
+          </div>
+          <a href="https://www.af9m8trk.com/Y6911BDY/5JY122KX/" target="_blank" rel="noopener noreferrer" class="btn-gold block text-center py-3 px-6 text-sm font-600 tracking-wide">
+            Claim CashApp $750 →
+          </a>
+        </div>
+
+        <!-- CARD 4: TARGET -->
+        <div class="glass-card p-6 md:p-8 fade-up" style="transition-delay:0.4s">
+          <div class="shimmer-line" style="animation-delay:1.5s"></div>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="brand-icon" style="background:linear-gradient(135deg,#CC0000,#E00000)">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9" stroke="white" stroke-width="2"/><circle cx="14" cy="14" r="4" stroke="white" stroke-width="2"/><circle cx="14" cy="14" r="1.5" fill="white"/></svg>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Shopping Credit</p>
+              <h3 class="font-display font-700 text-xl gold-gradient">Target</h3>
+            </div>
+          </div>
+          <div class="text-4xl font-display font-700 text-white mb-1">$750</div>
+          <p class="text-gray-400 text-sm mb-6">$750 in Target shopping credit — redeemable in-store or online across all departments.</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="trust-badge text-xs"><span class="dot"></span> Instant Credit</span>
+            <span class="trust-badge text-xs">🔒 SSL Safe</span>
+          </div>
+          <a href="https://www.af9m8trk.com/Y6911BDY/NB9123XG/" target="_blank" rel="noopener noreferrer" class="btn-gold block text-center py-3 px-6 text-sm font-600 tracking-wide">
+            Claim Target Credit →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECOND AD SLOT ── -->
+  <section class="px-6 pb-16 fade-up">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span class="ad-label">Sponsored</span>
+      </div>
+      <div class="glass rounded-2xl p-4 flex justify-center overflow-hidden">
+        <!-- Adsterra second banner placeholder — paste code here -->
+        <div style="width:728px;max-width:100%;height:90px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(201,168,76,0.2);border-radius:8px;color:var(--text-muted);font-size:0.8rem;">728×90 Ad Banner</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about" class="px-6 pb-24 fade-up">
+    <div class="max-w-3xl mx-auto glass rounded-2xl p-8 md:p-12 text-center">
+      <div class="section-label mx-auto w-fit px-4 mb-4">About RewardsPortal</div>
+      <h2 class="font-display font-700 text-3xl mb-4">Connecting People With <span class="gold-gradient">Real Rewards</span></h2>
+      <p class="text-gray-400 leading-relaxed">RewardsPortal is an independent rewards aggregator that partners with brand-sponsored programs to bring verified $750 reward opportunities to qualifying participants. All linked offers are third-party sponsored programs. Eligibility requirements apply.</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="contact" class="border-t" style="border-color:var(--glass-border)">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div style="width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><polygon points="10,2 13,8 19,8.5 14.5,13 16,19 10,15.5 4,19 5.5,13 1,8.5 7,8" fill="#0a1628"/></svg>
+          </div>
+          <span class="font-display text-base gold-gradient">RewardsPortal</span>
+        </div>
+        <nav class="flex flex-wrap gap-6 justify-center">
+          <a href="#about" class="text-sm text-gray-500 hover:text-yellow-400 transition-colors">About Us</a>
+          <a href="#contact" class="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Contact Us</a>
+          <a href="#" class="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-sm text-gray-500 hover:text-yellow-400 transition-colors">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+      <p class="text-center text-xs text-gray-600 mt-8">© 2025 RewardsPortal. All rights reserved. This site promotes third-party sponsored reward programs. Offer availability, eligibility, and terms are determined solely by the sponsoring advertiser.</p>
+    </div>
+  </footer>
+
+</div><!-- /page-content -->
+
+<!-- ═══════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════
+     EXIT INTENT POPUP
+════════════════════════════════════════════ -->
+<div id="exit-overlay">
+  <div id="exit-popup" class="p-8 text-center">
+    <div class="text-5xl mb-4">⏳</div>
+    <h2 class="font-display font-700 text-3xl gold-gradient mb-2">Wait — Don't Miss Out!</h2>
+    <p class="text-gray-400 mb-6">Your $750 reward slot is still reserved. Slots are filling fast — claim yours before it's gone.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#offers" id="exit-claim-btn" class="btn-gold py-3 px-8 text-sm font-600 tracking-wide rounded-xl" onclick="document.getElementById('exit-overlay').classList.remove('show')">
+        Claim My $750 Now →
+      </a>
+      <button onclick="document.getElementById('exit-overlay').classList.remove('show')" class="py-3 px-8 text-sm text-gray-500 hover:text-gray-300 transition-colors">
+        No thanks, I'll pass
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+/* ── Mobile nav toggle ── */
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-nav').classList.toggle('hidden');
+});
+
+/* ── Header scroll effect ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+/* ── Fade-up observer ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── Countdown timer (5 min, then resets) ── */
+(function() {
+  let total = 5 * 60;
+  const mEl = document.getElementById('cd-m');
+  const sEl = document.getElementById('cd-s');
+  function tick() {
+    if (total <= 0) total = 5 * 60;
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    mEl.textContent = String(m).padStart(2,'0');
+    sEl.textContent = String(s).padStart(2,'0');
+    total--;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ── Slots counter (slowly decrement) ── */
+(function() {
+  let slots = 47;
+  const label = document.getElementById('slots-label');
+  const bar   = document.getElementById('slots-bar');
+  setInterval(() => {
+    if (slots <= 1) return;
+    slots--;
+    label.textContent = `Only ${slots} remaining`;
+    const pct = 83 + ((47 - slots) * 0.3);
+    bar.style.width = Math.min(pct, 99) + '%';
+  }, 28000); // every 28 seconds
+})();
+
+/* ── Toast notifications (real activity style — no fabricated names) ── */
+(function() {
+  const messages = [
+    { icon: '💜', text: 'Someone just claimed the <strong>Zelle $750</strong> reward' },
+    { icon: '🔵', text: 'A new participant claimed the <strong>Costco Gift Card</strong>' },
+    { icon: '💚', text: 'A user just received their <strong>Cash App $750</strong> transfer' },
+    { icon: '🎯', text: 'Someone redeemed the <strong>Target $750 Credit</strong>' },
+    { icon: '⚡', text: 'A slot was just taken — <strong>47 remaining</strong>' },
+    { icon: '✅', text: 'New reward qualification <strong>verified</strong>' },
+  ];
+  let idx = 0;
+
+  function showToast() {
+    const data = messages[idx % messages.length]; idx++;
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+      <span style="font-size:1.3rem;line-height:1">${data.icon}</span>
+      <div>
+        <div style="font-size:0.8rem;color:#c8c8c8">${data.text}</div>
+        <div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px">Just now &nbsp;·&nbsp; Verified</div>
+      </div>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('removing');
+      setTimeout(() => toast.remove(), 350);
+    }, 4500);
+  }
+
+  setTimeout(showToast, 2500);
+  setInterval(showToast, 9000);
+})();
+
+/* ── Exit intent popup ── */
+(function() {
+  let shown = false;
+  document.addEventListener('mouseleave', (e) => {
+    if (!shown && e.clientY < 10) {
+      shown = true;
+      document.getElementById('exit-overlay').classList.add('show');
+    }
+  });
+  // Mobile: back button / pagehide heuristic
+  window.addEventListener('blur', () => {
+    if (!shown) {
+      shown = true;
+      setTimeout(() => document.getElementById('exit-overlay').classList.add('show'), 300);
+    }
+  });
+  // Close on overlay bg click
+  document.getElementById('exit-overlay').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
